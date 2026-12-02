@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rec-1",
+    "titulo": "Avena Nocturna con Frutos Rojos",
+    "tiempo": 10,
+    "categoria": "Desayuno",
+    "ingredientes": ["Avena en hojuelas", "Leche o bebida vegetal", "Chía", "Fresas", "Arándanos", "Miel"],
+    "descripcion": "Desayuno frío listo desde la noche anterior, cremoso y lleno de fibra."
+  },
+  {
+    "id": "rec-2",
+    "titulo": "Tostadas de Aguacate y Huevo Pochado",
+    "tiempo": 15,
+    "categoria": "Desayuno",
+    "ingredientes": ["Pan integral", "Aguacate maduro", "Huevo", "Limón", "Sal", "Pimienta negra"],
+    "descripcion": "Clásico rápido y nutritivo para empezar la mañana con energía."
+  },
+  {
+    "id": "rec-3",
+    "titulo": "Bowl de Pollo Teriyaki y Arroz Integral",
+    "tiempo": 30,
+    "categoria": "Comida",
+    "ingredientes": ["Pechuga de pollo", "Arroz integral", "Brócoli", "Salsa de soya", "Jengibre", "Ajonjolí"],
+    "descripcion": "Plato completo con proteína, vegetales salteados y glaseado casero."
+  },
+  {
+    "id": "rec-4",
+    "titulo": "Pasta Mediterránea con Tomates Cherry y Albahaca",
+    "tiempo": 25,
+    "categoria": "Comida",
+    "ingredientes": ["Pasta corta", "Tomates cherry", "Aceite de oliva", "Ajo", "Albahaca fresca", "Queso parmesano"],
+    "descripcion": "Receta ligera de sartén con ingredientes frescos en menos de media hora."
+  },
+  {
+    "id": "rec-5",
+    "titulo": "Tacos de Pescado con Ensalada de Col",
+    "tiempo": 25,
+    "categoria": "Cena",
+    "ingredientes": ["Filete de pescado blanco", "Tortillas de maíz", "Col morada", "Yogur natural", "Limón", "Cilantro"],
+    "descripcion": "Tacos frescos con aderezo ligero de yogur y limón."
+  },
+  {
+    "id": "rec-6",
+    "titulo": "Crema de Calabaza Asada",
+    "tiempo": 35,
+    "categoria": "Cena",
+    "ingredientes": ["Calabaza", "Cebolla", "Ajo", "Caldo de verduras", "Nuez moscada", "Aceite de oliva"],
+    "descripcion": "Cena reconfortante, suave y fácil de guardar para varios días."
+  },
+  {
+    "id": "rec-7",
+    "titulo": "Hummus Casero con Bastones de Zanahoria",
+    "tiempo": 10,
+    "categoria": "Snack",
+    "ingredientes": ["Garbanzos cocidos", "Tahini", "Limón", "Ajo", "Aceite de oliva", "Zanahoria"],
+    "descripcion": "Snack salado ideal para media tarde sin prender la estufa."
+  },
+  {
+    "id": "rec-8",
+    "titulo": "Mousse Rápido de Chocolate y Aguacate",
+    "tiempo": 10,
+    "categoria": "Postre",
+    "ingredientes": ["Aguacate maduro", "Cacao en polvo sin azúcar", "Miel o jarabe de maple", "Esencia de vainilla"],
+    "descripcion": "Postre cremoso de cacao que se prepara en licuadora en minutos."
+  }
+]
