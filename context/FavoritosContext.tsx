@@ -1,58 +1,76 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 interface FavoritosContextType {
-  idsFavoritos: string[];
+  favoritosIds: string[];
+  notas: Record<string, string>;
   toggleFavorito: (id: string) => void;
   esFavorito: (id: string) => boolean;
-  limpiarFavoritos: () => void;
+  guardarNota: (id: string, texto: string) => void;
+  cargando: boolean;
 }
 
 const FavoritosContext = createContext<FavoritosContextType | undefined>(undefined);
 
-const STORAGE_KEY = "explorador-recetas-favoritos";
+export function FavoritosProvider({ children }: { children: ReactNode }) {
+  const [favoritosIds, setFavoritosIds] = useState<string[]>([]);
+  const [notas, setNotas] = useState<Record<string, string>>({});
+  const [cargando, setCargando] = useState(true);
 
-export function FavoritosProvider({ children }: { children: React.ReactNode }) {
-  const [idsFavoritos, setIdsFavoritos] = useState<string[]>([]);
-  const [hidratado, setHidratado] = useState(false);
-
-  // Cargar favoritos desde localStorage al montar en el cliente
+  // 1. Cargar datos guardados al montar en el cliente
   useEffect(() => {
     try {
-      const guardados = localStorage.getItem(STORAGE_KEY);
-      if (guardados) {
-        setIdsFavoritos(JSON.parse(guardados));
-      }
-    } catch {
-      // Ignorar errores de lectura de almacenamiento
+      const favGuardados = localStorage.getItem("sazon_favoritos");
+      const notasGuardadas = localStorage.getItem("sazon_notas");
+
+      if (favGuardados) setFavoritosIds(JSON.parse(favGuardados));
+      if (notasGuardadas) setNotas(JSON.parse(notasGuardadas));
+    } catch (error) {
+      console.error("Error leyendo localStorage:", error);
+    } finally {
+      setCargando(false);
     }
-    setHidratado(true);
   }, []);
 
-  // Guardar cambios en localStorage
-  useEffect(() => {
-    if (!hidratado) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(idsFavoritos));
-    } catch {
-      // Ignorar errores de escritura
-    }
-  }, [idsFavoritos, hidratado]);
+  // 2. Sincronizar con localStorage y Route Handler interno (/api/favoritos)
+  const sincronizar = async (nuevosIds: string[], nuevasNotas: Record<string, string>) => {
+    localStorage.setItem("sazon_favoritos", JSON.stringify(nuevosIds));
+    localStorage.setItem("sazon_notas", JSON.stringify(nuevasNotas));
 
-  const toggleFavorito = (id: string) => {
-    setIdsFavoritos((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    try {
+      await fetch("/api/favoritos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ favoritos: nuevosIds, notas: nuevasNotas }),
+      });
+    } catch {
+      // Si no hay red o endpoint activo, localStorage mantiene el estado intacto
+    }
   };
 
-  const esFavorito = (id: string) => idsFavoritos.includes(id);
+  const toggleFavorito = (id: string) => {
+    setFavoritosIds((prev) => {
+      const existe = prev.includes(id);
+      const actualizados = existe ? prev.filter((item) => item !== id) : [...prev, id];
+      sincronizar(actualizados, notas);
+      return actualizados;
+    });
+  };
 
-  const limpiarFavoritos = () => setIdsFavoritos([]);
+  const esFavorito = (id: string) => favoritosIds.includes(id);
+
+  const guardarNota = (id: string, texto: string) => {
+    setNotas((prev) => {
+      const actualizadas = { ...prev, [id]: texto };
+      sincronizar(favoritosIds, actualizadas);
+      return actualizadas;
+    });
+  };
 
   return (
     <FavoritosContext.Provider
-      value={{ idsFavoritos, toggleFavorito, esFavorito, limpiarFavoritos }}
+      value={{ favoritosIds, notas, toggleFavorito, esFavorito, guardarNota, cargando }}
     >
       {children}
     </FavoritosContext.Provider>

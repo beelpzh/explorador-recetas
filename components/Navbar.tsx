@@ -13,7 +13,7 @@ const enlaces = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { idsFavoritos } = useFavoritos();
+  const { favoritosIds } = useFavoritos();
   const appName =
     process.env.NEXT_PUBLIC_APP_NAME || "Explorador de Recetas";
 
@@ -38,7 +38,7 @@ export default function Navbar() {
                 }`}
               >
                 {enlace.label}
-                {enlace.href === "/favoritos" && idsFavoritos.length > 0 && (
+                {enlace.href === "/favoritos" && favoritosIds.length > 0 && (
                   <span
                     className={`ml-1.5 px-1.5 py-0.5 text-xs rounded-full ${
                       activo
@@ -46,7 +46,7 @@ export default function Navbar() {
                         : "bg-emerald-100 text-emerald-800"
                     }`}
                   >
-                    {idsFavoritos.length}
+                    {favoritosIds.length}
                   </span>
                 )}
               </Link>
