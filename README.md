@@ -3,7 +3,7 @@
 Aplicación web desarrollada con **Next.js (App Router)**, **TypeScript** y **Tailwind CSS** que permite explorar recetas organizadas por tiempos del día (*Desayuno, Comida, Cena, Snack y Postre*), filtrarlas por tiempo de preparación o ingredientes, consultar su detalle y guardar recetas favoritas con notas personalizadas.
 
 ## 🚀 Despliegue en Producción
-- **URL Pública:** [Pendiente: pega aquí tu enlace de Vercel tras desplegar]
+- **URL Pública:** https://explorador-recetas.vercel.app/
 
 ## 🗂️ Rutas Principales
 - `/` — Landing page con presentación y accesos rápidos por tiempo de comida.
